@@ -1,0 +1,50 @@
+/* Общий фон для окна */
+.root {
+    -fx-background-color: #f9f9f9;
+    -fx-font-size: 14px;
+}
+
+/* Стиль кнопок */
+.button {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #333333;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 4;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 4, 0, 0, 2);
+    -fx-border-width: 0;
+}
+
+.button:hover {
+    -fx-background-color: #f0f0f0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.25), 6, 0, 0, 3);
+}
+
+.button:pressed {
+    -fx-background-color: #e6e6e6;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 3, 0, 0, 1);
+}
+
+/* Текстовые поля */
+.text-field, .password-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cccccc;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 6;
+    -fx-font-size: 14px;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #4CAF50; /* зелёная обводка при фокусе */
+}
+
+/* Заголовки */
+.label {
+    -fx-font-size: 13px;                    /* чуть больше размер */
+    -fx-font-weight: bold;                  /* жирный шрифт */
+    -fx-text-fill: linear-gradient(to right, #4CAF50, #2E7D32); /* зелёный градиент текста */
+    -fx-background-radius: 4;               /* скругление углов фона */            /* внутренние отступы */
+}
