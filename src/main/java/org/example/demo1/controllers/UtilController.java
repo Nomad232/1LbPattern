@@ -18,9 +18,6 @@ import org.example.demo1.models.db.DbQueries;
 import org.example.demo1.models.quiz.Quiz;
 import org.example.demo1.models.sharedData.SharedData;
 
-import java.util.List;
-import java.util.Map;
-
 public class UtilController extends BaseController {
     @FXML
     private TableView<String> tableView;

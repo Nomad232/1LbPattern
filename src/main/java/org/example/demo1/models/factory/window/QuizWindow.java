@@ -1,4 +1,4 @@
-package org.example.demo1.windows;
+package org.example.demo1.models.factory.window;
 
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
@@ -10,7 +10,6 @@ import javafx.stage.Stage;
 import org.example.demo1.MainApplication;
 import org.example.demo1.models.db.DbConnection;
 import org.example.demo1.models.db.DbQueries;
-import org.example.demo1.models.factory.window.Window;
 import org.example.demo1.models.quiz.History;
 import org.example.demo1.models.quiz.Quiz;
 import org.example.demo1.models.sharedData.SharedData;
@@ -25,8 +24,6 @@ public class QuizWindow implements Window {
 
     @Override
     public void show(Stage stage, SharedData sharedData) {
-        // Этот метод можно оставить пустым или использовать как универсальную точку входа
-        // Например, показывать "Змішану" викторину
         showMixedQuiz(sharedData);
     }
 
