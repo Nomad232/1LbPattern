@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            prefHeight="400.0" prefWidth="600.0">
+
+    <VBox spacing="10" AnchorPane.topAnchor="10" AnchorPane.bottomAnchor="10"
+          AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10" alignment="CENTER">
+
+        <TableView fx:id="tableView"
+                   AnchorPane.topAnchor="10" AnchorPane.bottomAnchor="50"
+                   AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10"/>
+
+        <HBox fx:id="hBox" spacing="2" alignment="CENTER">
+<!--            <Button text="Додати вікторину" fx:id="addButton"/>-->
+<!--            <Button text="Видалити вікторину" fx:id="deleteButton"/>-->
+<!--            <Button text="Редагувати вікторину" fx:id="deleteButton"/>-->
+<!--            <Button text="Перейти к запитанням" fx:id="questionsButton"/>-->
+        </HBox>
+
+    </VBox>
+</AnchorPane>
