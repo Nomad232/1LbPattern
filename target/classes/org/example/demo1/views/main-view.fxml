@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane minWidth="500.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <AnchorPane style="-fx-background-color: #E3E2DF; -fx-border-color: #333;" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="5.0">
+         <children>
+            <VBox AnchorPane.bottomAnchor="208.0" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="5.0">
+               <children>
+                  <Button alignment="TOP_CENTER" mnemonicParsing="false" onAction="#onViktorinaMenuButton" prefHeight="36.0" prefWidth="155.0" stylesheets="@../css/menu-button.css" text="Вікторина">
+                     <VBox.margin>
+                        <Insets top="5.0" />
+                     </VBox.margin></Button>
+                  <Button alignment="TOP_CENTER" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#onTopMenuButton" prefHeight="36.0" prefWidth="155.0" stylesheets="@../css/menu-button.css" text="Топ-20">
+                     <VBox.margin>
+                        <Insets top="5.0" />
+                     </VBox.margin></Button>
+                  <Button alignment="TOP_CENTER" layoutX="10.0" layoutY="46.0" mnemonicParsing="false" onAction="#onHistoryMenuButton" prefHeight="36.0" prefWidth="155.0" stylesheets="@../css/menu-button.css" text="Історія">
+                     <VBox.margin>
+                        <Insets top="5.0" />
+                     </VBox.margin></Button>
+                  <Button alignment="TOP_CENTER" layoutX="10.0" layoutY="82.0" mnemonicParsing="false" onAction="#onProfileMenuButton" prefHeight="36.0" prefWidth="155.0" stylesheets="@../css/menu-button.css" text="Профіль">
+                     <VBox.margin>
+                        <Insets top="5.0" />
+                     </VBox.margin></Button>
+               </children>
+            </VBox>
+            <Button alignment="CENTER" onAction="#onLogoutButton" maxHeight="24.0" prefHeight="24.0" prefWidth="55.0" text="Вихід" textAlignment="CENTER" AnchorPane.bottomAnchor="6.0" AnchorPane.leftAnchor="6.0">
+               <font>
+                  <Font name="Candara" size="13.0" />
+               </font></Button>
+         </children></AnchorPane>
+      <AnchorPane fx:id="frameForPages" layoutX="174.0" style="-fx-background-color: #eee; -fx-border-color: #333;" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="174.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="5.0" />
+   </children>
+</AnchorPane>

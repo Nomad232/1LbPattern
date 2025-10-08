@@ -7,6 +7,9 @@ import javafx.stage.Stage;
 import org.example.demo1.controllers.LoginController;
 import org.example.demo1.models.db.DbConnection;
 import org.example.demo1.models.db.DbQueries;
+import org.example.demo1.models.factory.window.LoginWindowFactory;
+import org.example.demo1.models.factory.window.Window;
+import org.example.demo1.models.factory.window.WindowFactory;
 import org.example.demo1.models.quiz.Quiz;
 import org.example.demo1.models.sharedData.SharedData;
 import org.example.demo1.models.user.User;
@@ -17,20 +20,10 @@ import java.util.Objects;
 public class MainApplication extends Application {
     @Override
     public void start(Stage stage) throws Exception {
-        DbQueries db = new DbQueries(DbConnection.getConnection());
-        Quiz quiz = db.getQuiz();
-        ColorLogger.info(quiz.toString());
+        WindowFactory factory = new LoginWindowFactory();
+        Window loginWindow = factory.createWindow();
+        loginWindow.show(new Stage());
 
-        FXMLLoader fxmlLoader = new FXMLLoader(MainApplication.class.getResource("views/login-view.fxml"));
-        fxmlLoader.setController(new LoginController(new SharedData(quiz, new User())));
-        stage.setWidth(250);
-        stage.setHeight(300);
-        Scene scene = new Scene(fxmlLoader.load());
-        scene.getStylesheets().add(Objects.requireNonNull(MainApplication.class.
-                getResource("css/styles.css")).toExternalForm());
-        stage.setTitle("Вхід");
-        stage.setScene(scene);
-        stage.show();
     }
 
     public static void main(String[] args) {
