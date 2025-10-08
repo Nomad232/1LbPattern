@@ -11,6 +11,10 @@ import javafx.stage.Stage;
 import org.example.demo1.MainApplication;
 import org.example.demo1.models.db.DbConnection;
 import org.example.demo1.models.db.DbQueries;
+import org.example.demo1.models.factory.window.LoginWindowFactory;
+import org.example.demo1.models.factory.window.MainWindowFactory;
+import org.example.demo1.models.factory.window.Window;
+import org.example.demo1.models.factory.window.WindowFactory;
 import org.example.demo1.models.sharedData.SharedData;
 import org.example.demo1.models.user.User;
 import org.example.demo1.models.validation.Validation;
@@ -58,17 +62,9 @@ public class RegController extends BaseController {
             db.insertUser(newUser);
 
             try {
-                FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("views/main-view.fxml"));
-                loader.setController(new MainController(sharedData));
                 Stage stage = (Stage) loginField.getScene().getWindow();
-                stage.setHeight(500);
-                stage.setWidth(700);
-                Scene scene = new Scene(loader.load());
-                scene.getStylesheets().add(Objects.requireNonNull(MainApplication.class.
-                        getResource("css/styles.css")).toExternalForm());
-                stage.setScene(scene);
-                stage.setTitle("Вікторина");
-                stage.show();
+                WindowFactory factory = new MainWindowFactory();
+                factory.createWindow().show(stage, sharedData);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -78,15 +74,10 @@ public class RegController extends BaseController {
     @FXML
     protected void onLogButtonClick() {
         try {
-            FXMLLoader loader = new FXMLLoader(MainApplication.class.getResource("views/login-view.fxml"));
-            loader.setController(new LoginController(sharedData));
             Stage stage = (Stage) loginField.getScene().getWindow();
-            Scene scene = new Scene(loader.load());
-            scene.getStylesheets().add(Objects.requireNonNull(MainApplication.class.
-                    getResource("css/styles.css")).toExternalForm());
-            stage.setTitle("Вхід");
-            stage.setScene(scene);
-            stage.show();
+            WindowFactory factory = new LoginWindowFactory();
+            Window login = factory.createWindow();
+            login.show(stage, sharedData);
         } catch (Exception e) {
             e.printStackTrace();
         }

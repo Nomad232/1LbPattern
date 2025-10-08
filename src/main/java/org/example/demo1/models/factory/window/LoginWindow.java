@@ -18,35 +18,14 @@ public class LoginWindow implements Window {
     private Stage stage = new Stage();
 
     @Override
-    public void show(Stage stage) {
+    public void show(Stage stage, SharedData sharedData) {
         this.stage = stage;
         DbQueries db = new DbQueries(DbConnection.getConnection());
 
         FXMLLoader fxmlLoader = new FXMLLoader(MainApplication.class.getResource("views/login-view.fxml"));
-        fxmlLoader.setController(new LoginController(new SharedData(db.getQuiz(), new User())));
+        fxmlLoader.setController(new LoginController(sharedData));
         stage.setWidth(250);
         stage.setHeight(300);
-        Scene scene = null;
-        try {
-            scene = new Scene(fxmlLoader.load());
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        scene.getStylesheets().add(Objects.requireNonNull(MainApplication.class.
-                getResource(CSS_PATH)).toExternalForm());
-        stage.setTitle("Вхід");
-        stage.setScene(scene);
-        stage.show();
-    }
-
-    @Override
-    public void show(Stage stage, SharedData sharedData) {
-        DbQueries db = new DbQueries(DbConnection.getConnection());
-
-        FXMLLoader fxmlLoader = new FXMLLoader(MainApplication.class.getResource("views/util-view.fxml"));
-        fxmlLoader.setController(new UtilController(sharedData));
-        stage.setWidth(700);
-        stage.setHeight(500);
         Scene scene = null;
         try {
             scene = new Scene(fxmlLoader.load());
