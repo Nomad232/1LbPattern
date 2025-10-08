@@ -7,18 +7,6 @@ public class User {
     private String password;
     private LocalDate date;
 
-    public User(){
-        login = "Empty";
-        password = "Empty";
-        date = LocalDate.now();
-    }
-
-    public User(String login, String password, LocalDate date) {
-        this.login = login;
-        this.password = password;
-        this.date = date;
-    }
-
     public String getPassword() {
         return password;
     }
@@ -29,6 +17,10 @@ public class User {
 
     public String getLogin() {
         return login;
+    }
+
+    public void setLogin(String login) {
+        this.login = login;
     }
 
     public LocalDate getDate() {

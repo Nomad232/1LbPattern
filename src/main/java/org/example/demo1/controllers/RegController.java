@@ -16,6 +16,7 @@ import org.example.demo1.models.factory.window.MainWindowFactory;
 import org.example.demo1.models.factory.window.Window;
 import org.example.demo1.models.factory.window.WindowFactory;
 import org.example.demo1.models.sharedData.SharedData;
+import org.example.demo1.models.user.DefaultUserBuilder;
 import org.example.demo1.models.user.User;
 import org.example.demo1.models.validation.Validation;
 
@@ -57,7 +58,12 @@ public class RegController extends BaseController {
         } else {
             showAlert(Alert.AlertType.CONFIRMATION, "Успіх", "Зареєстровано!");
 
-            User newUser = new User(login, password, date);
+            User newUser = new DefaultUserBuilder()
+                    .login(login)
+                    .password(password)
+                    .date(date)
+                    .build();
+
             sharedData.setUser(newUser);
             db.insertUser(newUser);
 

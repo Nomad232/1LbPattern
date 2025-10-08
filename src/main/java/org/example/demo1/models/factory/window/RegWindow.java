@@ -5,9 +5,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.example.demo1.MainApplication;
 import org.example.demo1.controllers.RegController;
-import org.example.demo1.models.quiz.Quiz;
 import org.example.demo1.models.sharedData.SharedData;
-import org.example.demo1.models.user.User;
 import java.io.IOException;
 import java.util.Objects;
 

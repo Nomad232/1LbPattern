@@ -2,6 +2,7 @@ package org.example.demo1.models.db;
 
 import org.example.demo1.models.quiz.History;
 import org.example.demo1.models.quiz.Quiz;
+import org.example.demo1.models.user.DefaultUserBuilder;
 import org.example.demo1.models.user.User;
 
 import java.sql.*;
@@ -31,7 +32,11 @@ public class DbQueries {
                 String login = rs.getString("login");
                 String password = rs.getString("password");
                 String date = rs.getString("date");
-                users.add(new User(login, password, LocalDate.parse(date)));
+                User newUser = new DefaultUserBuilder()
+                        .login(login)
+                        .password(password)
+                        .date(LocalDate.parse(date)).build();
+                users.add(newUser);
             }
             return users;
 
@@ -52,7 +57,10 @@ public class DbQueries {
                 String userLogin = rs.getString("login");
                 String password = rs.getString("password");
                 String date = rs.getString("date");
-                return new User(userLogin, password, LocalDate.parse(date));
+                return new DefaultUserBuilder()
+                        .login(userLogin)
+                        .password(password)
+                        .date(LocalDate.parse(date)).build();
             }
 
         } catch (SQLException e) {
@@ -268,15 +276,15 @@ public class DbQueries {
 
     public boolean insertAnswer(String quizName, String questionName, String answerName, boolean isTrue) {
         String sql = """
-            INSERT INTO Answers(id_question, name, is_true)
-            VALUES (
-                (SELECT q.id_question
-                 FROM Questions q
-                 JOIN QuizNames quiz ON q.id_quiz = quiz.id_quiz
-                 WHERE quiz.name = ? AND q.name = ?),
-                ?, ?
-            )
-            """;
+                INSERT INTO Answers(id_question, name, is_true)
+                VALUES (
+                    (SELECT q.id_question
+                     FROM Questions q
+                     JOIN QuizNames quiz ON q.id_quiz = quiz.id_quiz
+                     WHERE quiz.name = ? AND q.name = ?),
+                    ?, ?
+                )
+                """;
         try (PreparedStatement prst = connection.prepareStatement(sql)) {
             prst.setString(1, quizName);      // имя викторины
             prst.setString(2, questionName);  // имя вопроса
@@ -291,15 +299,15 @@ public class DbQueries {
 
     public boolean updateAnswer(String quizName, String questionName, String oldAnswerName, String newAnswerName, boolean isTrue) {
         String sql = """
-            UPDATE Answers
-            SET name = ?, is_true = ?
-            WHERE name = ? AND id_question = (
-                SELECT q.id_question
-                FROM Questions q
-                JOIN QuizNames quiz ON q.id_quiz = quiz.id_quiz
-                WHERE quiz.name = ? AND q.name = ?
-            )
-            """;
+                UPDATE Answers
+                SET name = ?, is_true = ?
+                WHERE name = ? AND id_question = (
+                    SELECT q.id_question
+                    FROM Questions q
+                    JOIN QuizNames quiz ON q.id_quiz = quiz.id_quiz
+                    WHERE quiz.name = ? AND q.name = ?
+                )
+                """;
         try (PreparedStatement prst = connection.prepareStatement(sql)) {
             prst.setString(1, newAnswerName);
             prst.setBoolean(2, isTrue);
@@ -315,14 +323,14 @@ public class DbQueries {
 
     public boolean deleteAnswer(String quizName, String questionName, String answerName) {
         String sql = """
-            DELETE FROM Answers
-            WHERE name = ? AND id_question = (
-                SELECT q.id_question
-                FROM Questions q
-                JOIN QuizNames quiz ON q.id_quiz = quiz.id_quiz
-                WHERE quiz.name = ? AND q.name = ?
-            )
-            """;
+                DELETE FROM Answers
+                WHERE name = ? AND id_question = (
+                    SELECT q.id_question
+                    FROM Questions q
+                    JOIN QuizNames quiz ON q.id_quiz = quiz.id_quiz
+                    WHERE quiz.name = ? AND q.name = ?
+                )
+                """;
         try (PreparedStatement prst = connection.prepareStatement(sql)) {
             prst.setString(1, answerName);
             prst.setString(2, quizName);

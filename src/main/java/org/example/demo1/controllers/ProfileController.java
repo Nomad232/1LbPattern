@@ -8,6 +8,7 @@ import javafx.scene.control.TextField;
 import org.example.demo1.models.db.DbConnection;
 import org.example.demo1.models.db.DbQueries;
 import org.example.demo1.models.sharedData.SharedData;
+import org.example.demo1.models.user.DefaultUserBuilder;
 import org.example.demo1.models.user.User;
 import org.example.demo1.models.validation.Validation;
 
@@ -53,7 +54,12 @@ public class ProfileController extends BaseController {
         } else {
             if (newPassword == null || newPassword.isEmpty()) {
                 // Змінюємо тільки дату
-                if (db.insertUser(new User(login, sharedData.getUser().getPassword(), date))) {
+                User newUser = new DefaultUserBuilder()
+                        .login(login)
+                        .password(sharedData.getUser().getPassword())
+                        .date(date)
+                        .build();
+                if (db.insertUser(newUser)) {
                     sharedData.getUser().setDate(date);
                     showAlert(Alert.AlertType.INFORMATION, "Успіх", "Дата змінена!");
                 } else {
@@ -63,7 +69,12 @@ public class ProfileController extends BaseController {
                 showAlert(Alert.AlertType.ERROR, "Помилка", "Пароль некоректний або меньше 8 символів!");
             } else {
                 // Змінюємо пароль та дату
-                if (db.insertUser(new User(login, newPassword, date))) {
+                User newUser = new DefaultUserBuilder()
+                        .login(login)
+                        .password(newPassword)
+                        .date(date)
+                        .build();
+                if (db.insertUser(newUser)) {
                     sharedData.getUser().setPassword(newPassword);
                     sharedData.getUser().setDate(date);
                     showAlert(Alert.AlertType.CONFIRMATION, "Успіх", "Збережено!");

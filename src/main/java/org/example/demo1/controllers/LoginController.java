@@ -15,6 +15,7 @@ import org.example.demo1.models.factory.window.RegWindowFactory;
 import org.example.demo1.models.factory.window.Window;
 import org.example.demo1.models.factory.window.WindowFactory;
 import org.example.demo1.models.sharedData.SharedData;
+import org.example.demo1.models.user.DefaultUserBuilder;
 import org.example.demo1.models.user.User;
 import org.example.demo1.models.validation.Validation;
 
@@ -50,7 +51,13 @@ public class LoginController extends BaseController {
 
             User newUser = db.getUser(login);
             if (newUser != null) {
-                sharedData.setUser(new User(login, password, newUser.getDate()));
+
+                sharedData.setUser(new DefaultUserBuilder()
+                        .login(login)
+                        .password(password)
+                        .date(newUser.getDate())
+                        .build()
+                );
             }
 
             try {
